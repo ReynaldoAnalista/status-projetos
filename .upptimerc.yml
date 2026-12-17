@@ -19,12 +19,18 @@ sites:
     url: https://numeroja.com.br
   - name: Menuzza (site)
     url: https://menuzza.com.br
+    # Hospedado na Hostinger: alguns runners do GitHub (Azure eastus / AWS) nao conseguem abrir TCP 443 com a Hostinger (timeout), gerando falso 'fora do ar'. Checagem via Globalping a partir do Brasil.
+    type: globalping
+    location: BR
   - name: Menuzza (painel app)
     url: https://app.menuzza.com.br
   - name: Menuzza (cardápio)
     url: https://cardapio.menuzza.com.br
   - name: Mediuai
     url: https://mediuai.com.br
+    # Hospedado na Hostinger: alguns runners do GitHub (Azure eastus / AWS) nao conseguem abrir TCP 443 com a Hostinger (timeout), gerando falso 'fora do ar'. Checagem via Globalping a partir do Brasil.
+    type: globalping
+    location: BR
   - name: Vida na Vila
     url: https://vida-na-vila-rj.vercel.app
   - name: Acompanhamento Gerencial
@@ -41,6 +47,9 @@ sites:
     url: https://catedralagenda.com.br
   - name: AllClean (painel)
     url: https://allclean.host
+    # Hospedado na Hostinger: alguns runners do GitHub (Azure eastus / AWS) nao conseguem abrir TCP 443 com a Hostinger (timeout), gerando falso 'fora do ar'. Checagem via Globalping a partir do Brasil.
+    type: globalping
+    location: BR
 
 assignees:
   - ReynaldoAnalista
