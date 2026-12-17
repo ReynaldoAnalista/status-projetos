@@ -4,6 +4,31 @@ on:
 permissions:
   contents: read
 jobs:
+  upptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - name: Rede antes
+        run: |
+          curl -4 -s -m 5 https://api.ipify.org; echo
+          for h in menuzza.com.br mediuai.com.br allclean.host; do curl -sS -o /dev/null -m 35 -A upptime.js.org -w "$h antes %{http_code} %{time_total} %{remote_ip}\n" https://$h || echo "$h antes falhou"; done
+      - name: Verbose local
+        run: |
+          python3 - <<'PY2'
+          import re
+          s=open('.upptimerc.yml').read()
+          s=re.sub(r'(?m)^(  - name: .*)$', r'\1\n    verbose: true', s)
+          open('.upptimerc.yml','w').write(s)
+          PY2
+          grep -c 'verbose: true' .upptimerc.yml
+      - name: Upptime verbose
+        uses: upptime/uptime-monitor@v1.46.5
+        with:
+          command: "update"
+        env:
+          GH_PAT: ${{ github.token }}
+        continue-on-error: true
   diag:
     runs-on: ubuntu-latest
     timeout-minutes: 5
