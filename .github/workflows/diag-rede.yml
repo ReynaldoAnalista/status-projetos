@@ -13,6 +13,25 @@ jobs:
         run: |
           curl -4 -s -m 5 https://api.ipify.org; echo
           for h in menuzza.com.br mediuai.com.br allclean.host; do curl -sS -o /dev/null -m 35 -A upptime.js.org -w "$h antes %{http_code} %{time_total} %{remote_ip}\n" https://$h || echo "$h antes falhou"; done
+      - name: Teste IPv6
+        run: |
+          python3 - <<'PY2'
+          import socket, time
+          for h in ['menuzza.com.br','mediuai.com.br','allclean.host']:
+            try:
+              addrs = socket.getaddrinfo(h, 443, socket.AF_INET6, socket.SOCK_STREAM)
+            except Exception as e:
+              print(h, 'getaddrinfo v6 erro', e); continue
+            for a in addrs[:2]:
+              t=time.time(); s=socket.socket(socket.AF_INET6, socket.SOCK_STREAM); s.settimeout(35)
+              try:
+                s.connect(a[4]); print(h, a[4][0], 'v6 conectou', round(time.time()-t,3))
+              except Exception as e:
+                print(h, a[4][0], 'v6 erro', repr(e), round(time.time()-t,3))
+              finally:
+                s.close()
+          PY2
+          getent ahosts menuzza.com.br | head -8
       - name: Verbose local
         run: |
           python3 - <<'PY2'
