@@ -18,5 +18,6 @@ jobs:
             echo "== $h A=$(getent ahostsv4 $h | awk '{print $1}' | sort -u | tr '\n' ' ') AAAA=$(dig +short AAAA $h | tr '\n' ' ')"
             curl -4 -sS -o /dev/null -m 10 -A upptime.js.org -w "  v4 %{http_code} %{time_total} %{remote_ip}\n" https://$h || echo "  v4 falhou $?"
             curl -6 -sS -o /dev/null -m 10 -A upptime.js.org -w "  v6 %{http_code} %{time_total} %{remote_ip}\n" https://$h || echo "  v6 falhou $?"
-            curl -sS -o /dev/null -m 35 -A upptime.js.org -w "  auto %{http_code} %{time_total} %{remote_ip}\n" https://$h || echo "  auto falhou $?"
+            curl -sS -o /dev/null -m 35 -A upptime.js.org -w "  auto %{http_code} %{time_total} %{remote_ip} dns=%{time_namelookup} conn=%{time_connect} tls=%{time_appconnect} http=%{http_version}\n" https://$h || echo "  auto falhou $?"
+            curl -sS -o /dev/null -m 35 --http1.1 -A upptime.js.org -w "  h1 %{http_code} %{time_total} %{remote_ip} conn=%{time_connect} tls=%{time_appconnect}\n" https://$h || echo "  h1 falhou $?"
           done
