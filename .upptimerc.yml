@@ -4,6 +4,13 @@
 owner: ReynaldoAnalista
 repo: status-projetos
 
+# Sites da Hostinger checados via proxy externo na Vercel (status-projetos-proxy),
+# porque os runners do GitHub Actions sofrem timeouts TCP intermitentes (HTTP 0) contra a Hostinger:
+#   Menuzza (site)    -> https://menuzza.com.br
+#   Mediuai           -> https://mediuai.com.br
+#   AllClean (painel) -> https://allclean.host
+# O proxy só aceita esses 3 destinos (lista fixa) e responde 200 se o site responder 200..399, senão 502/504.
+
 sites:
   - name: Cloakeruai (platform)
     url: https://platform.cloakeuai.com
@@ -18,13 +25,15 @@ sites:
   - name: Números Já
     url: https://numeroja.com.br
   - name: Menuzza (site)
-    url: https://menuzza.com.br
+    slug: menuzza-site
+    url: https://status-projetos-proxy.vercel.app/api/check?site=menuzza
   - name: Menuzza (painel app)
     url: https://app.menuzza.com.br
   - name: Menuzza (cardápio)
     url: https://cardapio.menuzza.com.br
   - name: Mediuai
-    url: https://mediuai.com.br
+    slug: mediuai
+    url: https://status-projetos-proxy.vercel.app/api/check?site=mediuai
   - name: Vida na Vila
     url: https://vida-na-vila-rj.vercel.app
   - name: Acompanhamento Gerencial
@@ -40,7 +49,8 @@ sites:
   - name: Catedral Agenda
     url: https://catedralagenda.com.br
   - name: AllClean (painel)
-    url: https://allclean.host
+    slug: all-clean-painel
+    url: https://status-projetos-proxy.vercel.app/api/check?site=allclean
 
 assignees:
   - ReynaldoAnalista
