@@ -1,7 +1,7 @@
 url: https://status-projetos-proxy.vercel.app/api/check?site=allclean
 status: up
 code: 200
-responseTime: 547
-lastUpdated: 2026-12-22T23:09:41.876Z
+responseTime: 489
+lastUpdated: 2026-12-23T23:10:25.142Z
 startTime: 2026-12-16T23:15:10.054Z
 generator: Upptime <https://github.com/upptime/upptime>
